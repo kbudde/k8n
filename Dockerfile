@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM alpine:latest AS builder
+FROM --platform=$BUILDPLATFORM alpine:latest@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS builder
 WORKDIR /tmp
 RUN apk add curl git tini-static
 RUN curl https://zyedidia.github.io/eget.sh | sh
@@ -13,7 +13,7 @@ FROM builder AS kapp
 ARG KAPP_VERSION=0.62.0
 RUN ./eget carvel-dev/kapp -t v${KAPP_VERSION}
 
-FROM --platform=$BUILDPLATFORM ubuntu:latest
+FROM --platform=$BUILDPLATFORM ubuntu:latest@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
 COPY --from=builder /sbin/tini-static   /bin/tini
 COPY --from=ytt   /tmp/ytt  /bin
 COPY --from=kapp  /tmp/kapp /bin
